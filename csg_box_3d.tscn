@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://ccsd2mafdqqir"]
+
+[ext_resource type="Script" uid="uid://pkhxk4yt1s05" path="res://Scripts/Raycast_car.gd" id="1_bhx6w"]
+[ext_resource type="PackedScene" uid="uid://bjmciulpaa751" path="res://Mesh/dmc_synthwave.glb" id="2_hphl3"]
+[ext_resource type="Script" uid="uid://ba2usjxt1kuwo" path="res://Scripts/raycast_wheel.gd" id="2_oadq5"]
+[ext_resource type="PackedScene" uid="uid://d0kbah15cmsp6" path="res://Mesh/wheels.glb" id="4_1rqdr"]
+[ext_resource type="Curve" uid="uid://b50y3fqp7onex" path="res://curves/car_tire_front.tres" id="4_t7y16"]
+[ext_resource type="Script" uid="uid://b25oiddoqn6jp" path="res://Scripts/car_follow_camera.gd" id="5_1rqdr"]
+[ext_resource type="Curve" uid="uid://ctd5i8iy5glsi" path="res://curves/car_tire_back.tres" id="6_hye88"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ff2v3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qioc"]
+albedo_color = Color(0.16113523, 0.3141989, 0.24480355, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t7y16"]
+friction = 0.0
+
+[sub_resource type="Curve" id="Curve_hphl3"]
+_data = [Vector2(0, 0.49829352), 0.0, 0.0, 0, 0, Vector2(0.374, 0.90784985), 0.0, 0.0, 0, 0, Vector2(0.63900006, 0.68600684), 0.0, 0.0, 0, 0, Vector2(1, 0.13310575), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_hphl3"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.23137255)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_40f1b"]
+gradient = SubResource("Gradient_hphl3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nugtp"]
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_40f1b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hphl3"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ff2v3"]
+material = SubResource("StandardMaterial3D_hphl3")
+size = Vector2(0.6, 1)
+orientation = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1rqdr"]
+points = PackedVector3Array(1.7836547, -0.9916543, -1.7819035, -0.00034928322, -1.040252, -0.81520367, -0.00034928322, -1.0114533, -3.9312677, 1.008107, -0.95665586, -3.8207145, 1.558428, -0.9008585, -3.203672, 1.7232449, -0.47827828, -3.1402538, 1.7386093, -0.09749609, -2.921718, 1.7578146, 0.121893644, -2.5497785, 1.7654967, 0.1200937, -2.3183875, 1.7696869, -0.46047914, 3.5469432, 1.7609572, -0.69546807, 3.540944, 1.7159121, -0.97465503, 2.025762, 1.5221124, -1.0082535, 4.2411156, -1.7836547, -0.9916543, -1.7819035, -0.00034928322, -1.038852, 4.744177, -1.5224617, -1.0082535, 4.2411156, -1.0084562, -0.95665586, -3.8207145, -0.91696894, -0.50627697, -3.9064147, -0.00034928322, -0.43788016, -4.008398, 0.91661954, -0.50627697, -3.9064147, 1.5538886, -0.07509714, -3.744441, 1.6394398, -0.11309534, -3.441062, 1.5922992, 0.18089092, -3.3382215, 1.0315027, 0.92925584, -1.6344988, 1.0133448, 0.9434552, -0.77235365, 1.7295303, 0.1048944, 2.967609, 1.7571163, -0.033099174, 3.31041, 1.6069653, -0.2516889, 4.1228495, 1.232286, 0.045097232, 4.3636675, 1.2158742, -0.3002866, 4.378237, 1.1575596, -0.98965436, 4.402232, -1.7700363, -0.46047914, 3.5469432, -1.7658461, 0.1200937, -2.3183875, -1.7581639, 0.121893644, -2.5497785, -1.7389586, -0.09749609, -2.921718, -1.7235943, -0.47827828, -3.1402538, -1.5587773, -0.9008585, -3.203672, -1.7162613, -0.97465503, 2.025762, -1.7613066, -0.69546807, 3.540944, -0.00034928322, -0.30968618, 4.6576195, -1.2326353, 0.045097232, 4.3636675, -1.2162235, -0.3002866, 4.378237, -1.1579089, -0.98965436, 4.402232, -1.6073145, -0.2516889, 4.1228495, -1.5542378, -0.07509714, -3.744441, -0.8995095, -0.06049782, -3.8995588, -0.00034928322, -0.02989924, -4.010969, 0.89916015, -0.06049782, -3.8995588, 1.5091925, 0.1868906, -3.6655967, -0.00034928322, 0.8774582, -2.0981379, -0.00034928322, 0.990253, -1.6507821, -0.00034928322, 1.0028524, -0.8829069, 1.2727919, 0.3250841, -3.6201756, 1.0395341, 0.38768113, -3.6287456, -0.00034928322, 0.9940529, 0.08122158, 1.0000756, 0.93605554, 0.11807299, 1.5685544, 0.19789004, 2.9316149, 1.6628354, 0.05589676, 3.4261055, 1.5336356, -0.03569901, 4.0697155, -0.00034928322, 0.0034991503, 4.577918, 1.4683373, 0.13429308, 3.528946, 1.2347302, 0.22988856, 3.6129322, -0.00034928322, 0.23088849, 3.6712089, -1.7574656, -0.033099174, 3.31041, -1.0136942, 0.9434552, -0.77235365, -1.031852, 0.92925584, -1.6344988, -1.7298796, 0.1048944, 2.967609, -1.5926486, 0.18089092, -3.3382215, -1.6397891, -0.11309534, -3.441062, -1.2354288, 0.22988856, 3.6129322, -1.4686867, 0.13429308, 3.528946, -1.5339849, -0.03569901, 4.0697155, -1.5095417, 0.1868906, -3.6655967, -0.00034928322, 0.41527987, -3.7830062, -1.0402324, 0.38768113, -3.6287456, -1.000425, 0.93605554, 0.11807299, -0.00034928322, 0.9234561, 0.48229933, -1.6631846, 0.05589676, 3.4261055, -1.2734904, 0.3250841, -3.6201756, -1.5689038, 0.19789004, 2.9316149)
+
+[node name="TestWorld" type="Node3D" unique_id=534435683]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=591182051]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=296939777]
+transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, -1.1946001, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_ff2v3")
+material = SubResource("StandardMaterial3D_2qioc")
+
+[node name="Car" type="RigidBody3D" parent="." unique_id=420733902 node_paths=PackedStringArray("wheels", "skid_marks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0013156, 6.2997065)
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_t7y16")
+linear_damp_mode = 1
+script = ExtResource("1_bhx6w")
+wheels = [NodePath("WFR"), NodePath("WFL"), NodePath("WBL"), NodePath("WBR")]
+max_speed = 30.0
+accel_curve = SubResource("Curve_hphl3")
+skid_marks = [NodePath("Skidmarks/GPUParticles3D"), NodePath("Skidmarks/GPUParticles3D2"), NodePath("Skidmarks/GPUParticles3D3"), NodePath("Skidmarks/GPUParticles3D4")]
+
+[node name="dmc_synthwave" parent="Car" unique_id=995733098 instance=ExtResource("2_hphl3")]
+transform = Transform3D(-0.725, 0, -1.0947196e-07, 0, 0.725, 0, 1.0947196e-07, 0, -0.725, 0, 0.18938804, 0.2843833)
+
+[node name="WFR" type="RayCast3D" parent="Car" unique_id=2103516595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -0.19561553, -1.7436901)
+enabled = false
+script = ExtResource("2_oadq5")
+spring_strength = 5000.0
+spring_damping = 120.0
+rest_dist = 0.1
+over_extend = 0.05
+wheel_radius = 0.45
+z_traction = null
+z_brake_traction = null
+is_motor = true
+is_steer = true
+grip_curve = ExtResource("4_t7y16")
+
+[node name="wheels" parent="Car/WFR" unique_id=461100475 instance=ExtResource("4_1rqdr")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.1, 0)
+
+[node name="WFL" type="RayCast3D" parent="Car" unique_id=1925699320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -0.19603169, -1.744)
+enabled = false
+script = ExtResource("2_oadq5")
+spring_strength = 5000.0
+spring_damping = 120.0
+rest_dist = 0.1
+over_extend = 0.05
+wheel_radius = 0.45
+z_traction = null
+z_brake_traction = null
+is_motor = true
+is_steer = true
+grip_curve = ExtResource("6_hye88")
+
+[node name="wheels" parent="Car/WFL" unique_id=1225218941 instance=ExtResource("4_1rqdr")]
+transform = Transform3D(-0.75, 0, 1.13246855e-07, 0, 0.75, 0, -1.13246855e-07, 0, -0.75, 0, -0.1, 0)
+
+[node name="WBL" type="RayCast3D" parent="Car" unique_id=578727372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -0.19603169, 2.051)
+enabled = false
+script = ExtResource("2_oadq5")
+spring_strength = 5000.0
+spring_damping = 120.0
+rest_dist = 0.1
+over_extend = 0.05
+wheel_radius = 0.45
+z_traction = null
+z_brake_traction = null
+is_motor = true
+is_steer = null
+grip_curve = ExtResource("6_hye88")
+
+[node name="wheels" parent="Car/WBL" unique_id=47655224 instance=ExtResource("4_1rqdr")]
+transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0.75, 0, -0.1, 0)
+
+[node name="WBR" type="RayCast3D" parent="Car" unique_id=2093761866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -0.19603169, 2.051)
+enabled = false
+script = ExtResource("2_oadq5")
+spring_strength = 5000.0
+spring_damping = 120.0
+rest_dist = 0.1
+over_extend = 0.05
+wheel_radius = 0.45
+z_traction = null
+z_brake_traction = null
+is_motor = true
+is_steer = null
+grip_curve = ExtResource("6_hye88")
+
+[node name="wheels" parent="Car/WBR" unique_id=726168736 instance=ExtResource("4_1rqdr")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.1, 0)
+
+[node name="Skidmarks" type="Node3D" parent="Car" unique_id=816129857]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Car/Skidmarks" unique_id=739867693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.038, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nugtp")
+draw_pass_1 = SubResource("QuadMesh_ff2v3")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="Car/Skidmarks" unique_id=37749168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.038147, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nugtp")
+draw_pass_1 = SubResource("QuadMesh_ff2v3")
+
+[node name="GPUParticles3D3" type="GPUParticles3D" parent="Car/Skidmarks" unique_id=1444691209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.038147, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nugtp")
+draw_pass_1 = SubResource("QuadMesh_ff2v3")
+
+[node name="GPUParticles3D4" type="GPUParticles3D" parent="Car/Skidmarks" unique_id=1130250195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.038147, 0, 0)
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nugtp")
+draw_pass_1 = SubResource("QuadMesh_ff2v3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Car" unique_id=1786280095]
+transform = Transform3D(-0.72, 0, -1.0871698e-07, 0, 0.63, 0, 1.0871698e-07, 0, -0.72, 0, 0.43174577, 0.2843833)
+shape = SubResource("ConvexPolygonShape3D_1rqdr")
+
+[node name="Camera3D" type="Camera3D" parent="Car" unique_id=1532801444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3716683, 11.939556)
+top_level = true
+script = ExtResource("5_1rqdr")
+min_distance = 5.0
+max_distance = 5.5
+height = 2.0
+
+[editable path="Car/dmc_synthwave"]
